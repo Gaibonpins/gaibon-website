@@ -208,3 +208,7 @@ a[href^="tel:"]{white-space:nowrap}
 .frage p{margin:0;padding:0 16px 16px;max-width:62ch}
 .pin-auflage{padding:0 12px 10px;margin-top:-6px;font:400 13px/1.3 var(--f-ui);color:#6b6b6b;letter-spacing:.2px}
 @media(min-width:760px){.held .weiter{justify-items:start;padding:28px max(24px,calc((100% - var(--breite))/2 + 24px)) 32px}.held .weiter p{font-size:22px}}
+.bildpaar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.bildkachel{margin:0}
+.bildkachel img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.bildkachel figcaption{margin-top:8px;font-size:14px;line-height:1.4}
