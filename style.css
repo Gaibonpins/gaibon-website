@@ -1,0 +1,199 @@
+/* Gaibon Pins – gemeinsames Stylesheet für alle Seiten.
+   Farben und Schriften stammen aus dem Canva-Design (DAHViSxoyCQ).
+   Schriften sind freie Google-Fonts (SIL OFL) als Ersatz für die Canva-Lizenzschriften. */
+
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Passion One";src:url(fonts/passion-one-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost-italic.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --navy:#1e2854;
+  --bg:#f1f0e9;
+  --pill:#ebe4d7;
+  --blau:#86b5ce;
+  --braun:#a07148;
+  --dunkelbraun:#4c2417;
+  --karte:#ffffff;
+  --rand:#d9d4c7;
+  --f-titel:"Anton","Arial Narrow",Impact,sans-serif;
+  --f-text:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --f-ui:"Figtree","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-nav:"Passion One","Arial Black",system-ui,sans-serif;
+  --f-servus:"Shrikhand","Cooper Black",Georgia,serif;
+  --breite:1120px;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--navy);font:17px/1.6 var(--f-text);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.wrap{width:100%;max-width:var(--breite);margin-inline:auto;padding-inline:18px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+
+/* ---------- Kopf mit Navigation ---------- */
+.kopf{background:var(--navy);color:#fff;padding-block:12px 14px}
+.kopf .wrap{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.kopf .logo img{width:64px;height:64px}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;border-radius:999px;background:var(--pill);color:var(--navy);font:700 20px/1 var(--f-nav);text-decoration:none;text-align:center;letter-spacing:.2px}
+.nav a[aria-current=page]{background:var(--blau)}
+.nav a:active{transform:scale(.97)}
+.kopf.start .wrap{grid-template-columns:1fr;justify-items:center;gap:14px;padding-top:8px}
+.kopf.start h1{margin:0;font:400 clamp(44px,13vw,64px)/1.1 var(--f-servus);color:#fff}
+.kopf.start nav{width:100%;max-width:440px}
+.kopf.start .nav{grid-template-columns:1fr;gap:10px}
+.kopf.start .nav a{min-height:48px;font-size:24px}
+@media(min-width:760px){
+  .kopf .wrap{grid-template-columns:76px minmax(0,1fr)}
+  .kopf .logo img{width:76px;height:76px}
+  .nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin-left:auto}
+  .kopf.start nav{max-width:900px}
+  .kopf.start .nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+}
+
+/* ---------- Startseite: Bild mit Logo-Pin ---------- */
+.held{position:relative;min-height:min(78svh,760px);background:#8fa9bd url(img/kirmes-800.webp) center 35%/cover no-repeat;overflow:hidden}
+@media(min-width:800px){.held{background-image:url(img/kirmes-1400.webp)}}
+.held .pin{position:absolute;left:6%;top:7%;width:min(56vw,330px)}
+.held .pin img{width:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.held .pin .fahne{position:absolute;right:-30%;top:-6%;width:52%;transform:rotate(12deg)}
+.held .pin .funkeln{position:absolute;right:-30%;top:14%;width:16%}
+.held .weiter{position:absolute;left:0;right:0;bottom:0;padding:18px;display:grid;gap:10px;background:linear-gradient(transparent,rgba(30,40,84,.85) 45%)}
+.held .weiter p{margin:0;color:#fff;font:600 18px/1.35 var(--f-ui);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+
+/* ---------- Inhalte ---------- */
+main{display:block}
+.abschnitt{padding-block:34px}
+.abschnitt + .abschnitt{padding-top:6px}
+.titel{margin:0 0 18px;font:400 clamp(38px,11vw,76px)/1.02 var(--f-titel);text-transform:uppercase;letter-spacing:.3px;color:var(--navy);text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.titel.braun{color:var(--braun)}
+h2.titel{font-size:clamp(34px,9.5vw,62px)}
+.text p{margin:0 0 14px;max-width:62ch}
+.text p:last-child{margin-bottom:0}
+.zitat{font-weight:700;font-style:italic}
+.knopf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:12px 20px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:800 19px/1.2 var(--f-ui);text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;letter-spacing:.3px}
+.knopf.hell{background:var(--blau);color:var(--navy)}
+.knopf.weiss{background:#fff;color:var(--navy)}
+.knopf.gruen{background:#1f7a4d}
+.knopf:active{transform:scale(.98)}
+.knopf svg{width:22px;height:22px;flex:none}
+.knoepfe{display:grid;gap:12px;margin-block:22px;max-width:560px}
+@media(min-width:760px){.knopf{width:auto;min-width:320px}}
+
+.zweispaltig{display:grid;gap:26px}
+@media(min-width:860px){.zweispaltig{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}}
+
+/* Produktkarte */
+.produkt{position:relative;display:block;max-width:420px;margin-inline:auto;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(30,40,84,.18);text-decoration:none}
+.produkt .preis{position:absolute;left:12px;top:12px;right:12px;padding:8px 14px;border-radius:999px;background:var(--dunkelbraun);color:#fff;font:400 15px/1.2 var(--f-text)}
+.produkt .preis b{font-weight:700}
+.reserv{margin-top:26px;padding:22px 20px;border-radius:22px;background:var(--karte);border-top:8px solid var(--navy)}
+.reserv h2{margin:0 0 8px;font:700 26px/1.2 var(--f-ui)}
+.reserv p{margin:0 0 6px}
+
+/* Hinweisblock (Sicherheitshinweis usw.) */
+.hinweis{font-size:14px;line-height:1.55;padding-block:22px 30px;border-top:1px solid var(--rand)}
+.hinweis p{margin:0 0 10px;max-width:80ch}
+
+/* Für Vereine */
+.bild-rund{border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(30,40,84,.18)}
+.ablauf-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ablauf-kopf img{width:96px;flex:none}
+.schritte{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
+@media(min-width:640px){.schritte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.schritte{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.schritte li{background:var(--karte);border-radius:22px;padding:18px 18px 20px;font:400 17px/1.5 var(--f-text)}
+.schritte .nr{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--blau);color:#fff;font:800 20px/1 var(--f-ui)}
+.schritte h3{margin:10px 0 6px;font:700 19px/1.3 var(--f-ui)}
+.schritte p{margin:0}
+.schritte small{display:block;margin-top:10px;font-size:13px;line-height:1.45}
+.liste{margin:0;padding-left:1.2em}
+.liste li{margin-bottom:6px}
+.haken{display:inline-block;width:.85em;height:.85em;vertical-align:-.05em;margin-left:.15em}
+
+/* Kontakt + Formulare */
+.kontakt-karte{display:grid;gap:4px;font-size:18px}
+.kontakt-karte h2{margin:14px 0 2px;font:800 19px/1.3 var(--f-ui)}
+.kontakt-karte p{margin:0}
+.kontakt-karte .gross{font-size:20px;font-weight:600;word-break:break-word}
+.formular{background:var(--karte);border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,40,84,.12)}
+.formular h2{margin:0 0 4px;font:700 26px/1.2 var(--f-nav);letter-spacing:.3px}
+.formular .info{margin:0 0 16px;font-size:15px;line-height:1.5}
+.feld{display:grid;gap:6px;margin-bottom:14px}
+.feld label{font:700 15px/1.3 var(--f-ui)}
+.feld label span{font-weight:400}
+.feld input,.feld textarea{width:100%;font:400 16px/1.4 var(--f-ui);color:var(--navy);background:#fbfaf6;border:1.5px solid #c9c3b4;border-radius:12px;padding:12px 14px;min-height:50px}
+.feld textarea{min-height:110px;resize:vertical}
+.feld input:focus,.feld textarea:focus{border-color:var(--navy);background:#fff}
+.reihe{display:grid;gap:0 12px}
+@media(min-width:560px){.reihe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.formular .knoepfe{margin:8px 0 0;max-width:none}
+.formular .knopf{font-size:17px;padding-inline:14px}
+.fehler{color:#a3262a;font:600 15px/1.4 var(--f-ui);margin:4px 0 0;min-height:1em}
+.vorschau{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg);font-size:15px}
+.vorschau[hidden]{display:none}
+.vorschau pre{white-space:pre-wrap;font:400 14px/1.5 var(--f-ui);margin:8px 0}
+.vorschau button{font:700 15px var(--f-ui);border:0;border-radius:999px;background:var(--navy);color:#fff;min-height:44px;padding:8px 18px;cursor:pointer}
+.anfrage-bg{background:var(--navy) url(img/pins-karten.webp) center/cover;position:relative}
+.anfrage-bg::before{content:"";position:absolute;inset:0;background:rgba(30,40,84,.55)}
+.anfrage-bg .wrap{position:relative;max-width:720px}
+.anfrage-bg .titel{color:#fff}
+
+/* Rechtstexte */
+.recht{max-width:780px}
+.recht h2{margin:30px 0 8px;font:800 22px/1.3 var(--f-ui)}
+.recht h3{margin:20px 0 6px;font:700 18px/1.35 var(--f-ui)}
+.recht p,.recht li{max-width:70ch}
+.recht p{margin:0 0 12px}
+.recht address{font-style:normal;margin:0 0 12px}
+.sprung{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 0 6px;-webkit-overflow-scrolling:touch}
+.sprung a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--pill);text-decoration:none;font:700 15px var(--f-ui)}
+.muster{background:var(--karte);border-radius:16px;padding:16px 18px;margin:10px 0 16px}
+.muster p{margin:0 0 8px}
+.linie{display:block;border-bottom:1px solid #9a9488;height:1.6em;margin-bottom:6px}
+.tabelle{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 16px}
+.tabelle th,.tabelle td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rand);vertical-align:top}
+
+/* ---------- Fuß ---------- */
+.fuss{background:var(--navy);color:#fff;padding-block:26px 30px;font:400 17px/1.4 var(--f-ui)}
+.fuss .insta{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-size:19px}
+.fuss .insta svg{width:36px;height:36px}
+.fuss ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+.fuss ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0;text-decoration:none}
+.fuss ul a:hover{text-decoration:underline}
+.fuss .klein{margin:16px 0 0;font-size:14px;opacity:.8}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.knopf:active,.nav a:active{transform:none}}
+
+a[href^="tel:"]{white-space:nowrap}
+
+/* Startseite: zwei Wege */
+.wege{display:grid;gap:14px;padding-block:22px 30px}
+@media(min-width:700px){.wege{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.weg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--karte);border-radius:22px;padding:12px;text-decoration:none;box-shadow:0 6px 20px rgba(30,40,84,.10)}
+.weg img{width:96px;height:120px;object-fit:cover;border-radius:14px}
+.weg h2{margin:0 0 4px;font:700 24px/1.1 var(--f-nav)}
+.weg p{margin:0;font-size:16px;line-height:1.45}
+.weg span{display:inline-block;margin-top:6px;font:800 15px var(--f-ui);text-decoration:underline;text-underline-offset:3px}
+/* Pin-Raster Für di */
+.einspaltig{max-width:720px}
+.pins-intro{margin:0 0 16px}
+.pins{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.pins{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:1000px){.pins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pin{display:flex;flex-direction:column;height:100%;background:var(--karte);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--navy);box-shadow:0 6px 20px rgba(30,40,84,.10)}
+.pin img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.pin-name{padding:10px 12px 0;font:700 17px/1.2 var(--f-ui)}
+.pin-preis{padding:2px 12px 10px;font:400 16px/1.3 var(--f-text)}
+.pin-kauf{margin:auto 12px 12px;padding:10px 8px;border-radius:999px;background:var(--navy);color:#fff;text-align:center;font:800 14px/1.1 var(--f-ui)}
+.pin:active{transform:scale(.98)}
+.pins-fuss{font-size:14px;margin:14px 0 0}
+.beispiel{margin:18px auto 0;max-width:420px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--karte);border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(30,40,84,.10)}
+.beispiel img{width:110px;height:110px;object-fit:cover;border-radius:12px}
+.beispiel figcaption{font-size:15px;line-height:1.4}
