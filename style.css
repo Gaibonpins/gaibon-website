@@ -197,3 +197,4 @@ a[href^="tel:"]{white-space:nowrap}
 .beispiel{margin:18px auto 0;max-width:420px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;background:var(--karte);border-radius:18px;padding:12px;box-shadow:0 6px 20px rgba(30,40,84,.10)}
 .beispiel img{width:110px;height:110px;object-fit:cover;border-radius:12px}
 .beispiel figcaption{font-size:15px;line-height:1.4}
+.pin-auflage{padding:0 12px 10px;margin-top:-6px;font:600 13px/1.3 var(--f-ui);color:var(--braun);letter-spacing:.2px}
