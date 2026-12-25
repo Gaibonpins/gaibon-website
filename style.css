@@ -46,6 +46,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .nav a:active{transform:scale(.97)}
 .kopf.start .wrap{grid-template-columns:1fr;justify-items:center;gap:14px;padding-top:8px}
 .kopf.start h1{margin:0;font:400 clamp(44px,13vw,64px)/1.1 var(--f-servus);color:#fff}
+.kopf.start h1{text-align:center}
+.kopf.start h1 span{display:block;margin-top:4px;font-size:clamp(21px,6.4vw,34px);line-height:1.2;text-wrap:balance}
 .kopf.start nav{width:100%;max-width:440px}
 .kopf.start .nav{grid-template-columns:1fr;gap:10px}
 .kopf.start .nav a{min-height:48px;font-size:24px}
