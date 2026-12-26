@@ -1,7 +1,8 @@
 /* Gaibon Pins – kleine Helfer für alle Seiten.
    1) Alte Canva-Links (gaibon.de/#page-3 usw.) auf die neuen Seiten umleiten.
    2) Anfrageformulare: öffnen eine fertig ausgefüllte E-Mail oder WhatsApp-Nachricht.
-      Es wird nichts an einen Server geschickt. */
+      Dabei wird nichts an einen Server geschickt. Ausnahmen: die Vereinsanfrage mit
+      Bildern (2a) und die Reservierung (3). */
 {
   const MAIL = "servus.gaibon@gmail.com";
   const WHATSAPP = "4916095336707";
@@ -11,7 +12,91 @@
   const h = location.hash.slice(1);
   if (alt[h] && alt[h] !== "index.html") location.replace(alt[h]);
 
-  // 2) Formulare
+  // 2a) Vereinsanfrage mit Bildern: geht an unser Google-Skript (Adresse in data-direkt),
+  //     das Bilder in Drive ablegt, das Sheet füllt und uns eine Mail schickt.
+  const MB = 1024 * 1024;
+  const DATEIARTEN = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+  const dateiFehler = (dateien) => {
+    if (dateien.length > 3) return "Bitte höchstens 3 Dateien auswählen.";
+    for (const d of dateien) {
+      if (!DATEIARTEN.includes(d.type)) return "„" + d.name + "“ geht leider nicht. Bitte JPG, PNG, WebP oder PDF nehmen.";
+      if (d.size > 10 * MB) return "„" + d.name + "“ ist größer als 10 MB.";
+    }
+    if (dateien.reduce((summe, d) => summe + d.size, 0) > 20 * MB) return "Zusammen dürfen die Dateien höchstens 20 MB haben.";
+    return "";
+  };
+  const alsBase64 = (datei) => new Promise((ok, nein) => {
+    const leser = new FileReader();
+    leser.onload = () => ok(leser.result.slice(leser.result.indexOf(",") + 1));
+    leser.onerror = () => nein(leser.error);
+    leser.readAsDataURL(datei);
+  });
+  const GRUENDE = {
+    angaben: "Bitte prüf noch mal, ob alles ausgefüllt ist.",
+    email: "Die E-Mail-Adresse sieht noch nicht ganz richtig aus.",
+    datei: "Eine der Dateien konnten wir nicht annehmen. Bitte JPG, PNG, WebP oder PDF nehmen.",
+    voll: "Gerade kommen sehr viele Anfragen an. Bitte schick sie uns unten per E-Mail oder WhatsApp."
+  };
+  const direktSenden = async (form, fehler) => {
+    const knopf = form.querySelector("[value=direkt]");
+    if (knopf.disabled) return;
+    const mail = document.getElementById("a-email");
+    const wahl = document.getElementById("a-dateien");
+    const freigabe = document.getElementById("a-freigabe");
+    const dateien = [...wahl.files];
+    const problem = dateiFehler(dateien);
+    const stopp = (text, el) => { fehler.textContent = text; el.focus(); };
+    if (!mail.value.trim()) return stopp("Bitte noch „E-Mail“ ausfüllen, damit wir antworten können.", mail);
+    if (problem) return stopp(problem, wahl);
+    if (!freigabe.checked) return stopp("Bitte noch bestätigen, dass ihr das Motiv verwenden dürft.", freigabe);
+    fehler.textContent = "";
+    knopf.disabled = true;
+    knopf.textContent = dateien.length ? "Wird hochgeladen …" : "Wird gesendet …";
+    try {
+      const daten = { freigabe: true, website: document.getElementById("a-website").value, dateien: [] };
+      for (const el of form.querySelectorAll("[data-label]")) daten[el.id.slice(2)] = el.value.trim();
+      for (const d of dateien) daten.dateien.push({ name: d.name, inhalt: await alsBase64(d) });
+      // Ohne Content-Type-Angabe bleibt es eine einfache Anfrage, die das Google-Skript annimmt
+      const res = await fetch(form.dataset.direkt, { method: "POST", body: JSON.stringify(daten) });
+      const erg = await res.json();
+      if (erg.ok) {
+        const danke = form.parentElement.querySelector(".danke");
+        danke.querySelector(".mitdatei").textContent = dateien.length ? ", samt " + (dateien.length === 1 ? "Datei" : dateien.length + " Dateien") : "";
+        form.reset();
+        form.hidden = true;
+        danke.hidden = false;
+        danke.focus();
+        danke.scrollIntoView({ block: "center" });
+      } else {
+        fehler.textContent = GRUENDE[erg.grund] || "Das hat nicht geklappt. Bitte schick uns die Anfrage unten per E-Mail oder WhatsApp.";
+      }
+    } catch (err) {
+      fehler.textContent = "Das hat nicht geklappt. Bitte prüf deine Internetverbindung oder nimm unten E-Mail oder WhatsApp.";
+    }
+    knopf.disabled = false;
+    knopf.textContent = "Anfrage absenden";
+  };
+  const dateiwahl = document.getElementById("a-dateien");
+  if (dateiwahl) dateiwahl.addEventListener("change", () => {
+    const liste = dateiwahl.closest(".datei").querySelector(".dateiliste");
+    liste.replaceChildren(...[...dateiwahl.files].map((d) => {
+      const li = document.createElement("li");
+      if (d.type.startsWith("image/")) {
+        const bild = new Image();
+        bild.alt = "";
+        bild.onload = () => URL.revokeObjectURL(bild.src);
+        bild.src = URL.createObjectURL(d);
+        li.append(bild);
+      }
+      const text = document.createElement("span");
+      text.textContent = d.name + " (" + Math.max(0.1, d.size / MB).toLocaleString("de-DE", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " MB)";
+      li.append(text);
+      return li;
+    }));
+    dateiwahl.closest("form").querySelector(".fehler").textContent = dateiFehler([...dateiwahl.files]);
+  });
+
+  // 2b) Formulare
   for (const form of document.querySelectorAll("form[data-anfrage]")) {
     const fehler = form.querySelector(".fehler");
     const vorschau = form.querySelector(".vorschau");
@@ -50,7 +135,8 @@
       e.preventDefault();
       if (!pruefen()) return;
       const t = text();
-      const weg = e.submitter && e.submitter.value;
+      const weg = e.submitter ? e.submitter.value : form.hasAttribute("data-direkt") ? "direkt" : "mail";
+      if (weg === "direkt") return direktSenden(form, fehler);
       zeigen(t);
       if (weg === "whatsapp") {
         location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);

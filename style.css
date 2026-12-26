@@ -260,3 +260,21 @@ a[href^="tel:"]{white-space:nowrap}
 .auflagen thead th:nth-child(2),.auflagen td:nth-child(2){text-align:right;white-space:nowrap}
 .auflagen small{font-weight:400;font-size:13px}
 @media(max-width:345px){.auflagen{font-size:14px}.auflagen th:last-child,.auflagen td:last-child{white-space:normal}}
+
+/* Vereinsanfrage mit Datei-Upload */
+.formular[hidden]{display:none}
+.formular.danke{margin:0;background:var(--karte)}
+.formular.danke p{margin:8px 0 0}
+.datei input{padding:10px;border-style:dashed;cursor:pointer}
+.datei input::file-selector-button{margin-right:12px;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 15px var(--f-ui);cursor:pointer}
+.formular .datei .info{margin:0;font-size:14px}
+.dateiliste{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dateiliste li{display:flex;align-items:center;gap:12px;font-size:15px;overflow-wrap:anywhere}
+.dateiliste img{width:64px;height:64px;flex:none;object-fit:contain;border-radius:10px;background:var(--bg)}
+.falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formular .zustimmung{margin:4px 0 16px}
+.formular .fehler+.info{margin:8px 0 0;font-size:14px}
+.andere{margin-top:20px;padding-top:16px;border-top:1px solid var(--rand);font-size:15px}
+.andere p{margin:0 0 12px}
+.formular .knopf[disabled]{opacity:.6;cursor:default}
+@media(min-width:560px){.formular .paar{grid-template-columns:repeat(2,minmax(0,1fr))}.formular .paar .knopf{min-width:0}}
