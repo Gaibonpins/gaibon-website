@@ -218,11 +218,15 @@ a[href^="tel:"]{white-space:nowrap}
 /* Reservierungsformular (Für di) */
 .collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:18px;border-radius:16px;overflow:hidden}
 .collage button{position:relative;padding:0;border:0;aspect-ratio:1/1;overflow:hidden;background:var(--pill);cursor:pointer}
-.collage img{width:100%;height:100%;object-fit:cover;transform:scale(1.5) translate(var(--x,0),var(--y,0))}
-.collage button:nth-child(4n+1){--x:9%;--y:4%}
-.collage button:nth-child(4n+2){--x:-7%;--y:12%}
-.collage button:nth-child(4n+3){--x:5%;--y:-8%}
-.collage button:nth-child(4n){--x:-9%;--y:5%}
+.collage img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.45)) translate(var(--x,0),var(--y,0))}
+/* Pin je Bild mittig rücken, --z = Zoom */
+.collage [data-pin=musiker]{--z:1.35;--y:1%}
+.collage [data-pin=straubinger]{--y:3%}
+.collage [data-pin=edelsau]{--x:3%;--y:-1%}
+.collage [data-pin=masskrugstemmer]{--z:1.35;--y:3%}
+.collage [data-pin=weizen]{--z:1.35;--x:2%;--y:3%}
+.collage [data-pin=bierli]{--y:6%}
+.collage [data-pin=igel]{--y:1%}
 .collage button:focus-visible{outline-offset:-4px;z-index:1}
 .collage .alle{background:var(--navy);color:#fff;font:800 clamp(13px,3.6vw,19px)/1.2 var(--f-ui)}
 @media(min-width:760px){.collage{grid-template-columns:repeat(6,minmax(0,1fr))}}
