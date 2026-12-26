@@ -278,3 +278,5 @@ a[href^="tel:"]{white-space:nowrap}
 .andere p{margin:0 0 12px}
 .formular .knopf[disabled]{opacity:.6;cursor:default}
 @media(min-width:560px){.formular .paar{grid-template-columns:repeat(2,minmax(0,1fr))}.formular .paar .knopf{min-width:0}}
+.abschnitt.anfrage-bg,.anfrage-bg+.abschnitt{padding-top:34px}
+.anfrage-bg .knoepfe .knopf{min-width:0}

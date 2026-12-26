@@ -8,7 +8,7 @@
   const WHATSAPP = "4916095336707";
 
   // 1) Alte Canva-Hashes umleiten
-  const alt = {"page-0":"index.html","page-1":"fuer-di.html","page-2":"fuer-vereine.html","page-3":"kontakt.html","page-4":"impressum.html","page-5":"versand.html","page-6":"widerruf.html","page-7":"anfrage.html"};
+  const alt = {"page-0":"index.html","page-1":"fuer-di.html","page-2":"fuer-vereine.html","page-3":"kontakt.html","page-4":"impressum.html","page-5":"versand.html","page-6":"widerruf.html","page-7":"fuer-vereine.html#anfrage"};
   const h = location.hash.slice(1);
   if (alt[h] && alt[h] !== "index.html") location.replace(alt[h]);
 
