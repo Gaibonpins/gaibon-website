@@ -214,3 +214,35 @@ a[href^="tel:"]{white-space:nowrap}
 .bildkachel{margin:0}
 .bildkachel img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .bildkachel figcaption{margin-top:8px;font-size:14px;line-height:1.4}
+
+/* Reservierungsformular (Für di) */
+.collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:18px;border-radius:16px;overflow:hidden}
+.collage button{position:relative;padding:0;border:0;aspect-ratio:1/1;overflow:hidden;background:var(--pill);cursor:pointer}
+.collage img{width:100%;height:100%;object-fit:cover;transform:scale(1.5) translate(var(--x,0),var(--y,0))}
+.collage button:nth-child(4n+1){--x:9%;--y:4%}
+.collage button:nth-child(4n+2){--x:-7%;--y:12%}
+.collage button:nth-child(4n+3){--x:5%;--y:-8%}
+.collage button:nth-child(4n){--x:-9%;--y:5%}
+.collage button:focus-visible{outline-offset:-4px;z-index:1}
+.collage .alle{background:var(--navy);color:#fff;font:800 clamp(13px,3.6vw,19px)/1.2 var(--f-ui)}
+@media(min-width:760px){.collage{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.reservierung{margin-top:22px;padding-top:20px;border-top:1px solid var(--rand)}
+.reservierung[hidden],.danke[hidden],.auf[hidden]{display:none}
+.reservierung fieldset{margin:0;padding:0;border:0;min-width:0}
+.reservierung legend{padding:0;margin-bottom:12px;font:700 19px/1.3 var(--f-ui)}
+.auswahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:560px){.auswahl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:860px){.auswahl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wahl{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1.5px var(--rand);cursor:pointer}
+.wahl img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.wahl span{display:flex;align-items:center;min-height:48px;padding:6px 44px 6px 10px;font:700 15px/1.2 var(--f-ui);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.wahl input{position:absolute;right:10px;bottom:11px;width:26px;height:26px;margin:0;accent-color:var(--navy);cursor:pointer}
+.wahl:has(input:checked){box-shadow:0 0 0 4px var(--navy)}
+.reserv .anzahl{margin:14px 0 18px;font:700 16px/1.4 var(--f-ui)}
+.zustimmung{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;cursor:pointer}
+.zustimmung input{width:24px;height:24px;margin:0;accent-color:var(--navy)}
+.reservierung .knoepfe{margin-bottom:8px}
+.reservierung .knopf[disabled]{opacity:.6;cursor:default}
+.danke{margin-top:22px;padding:18px;border-radius:16px;background:var(--bg)}
+.danke h3{margin:0 0 6px;font:700 22px/1.2 var(--f-ui)}
+.reserv .ersatz{margin-top:16px;font-size:14px}

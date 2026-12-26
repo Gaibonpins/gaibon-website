@@ -68,4 +68,72 @@
       }
     });
   }
+
+  // 3) Reservierung (Für di): schickt die Auswahl beim Absenden an das Google-Formular,
+  //    die Antworten landen im Reservierungssheet. Pins oder Fragen im Google-Formular
+  //    geändert? Dann die entry-Nummern und Werte in fuer-di.html nachziehen.
+  const res = document.getElementById("reservierung");
+  if (res) {
+    const box = res.closest(".reserv");
+    const auf = box.querySelector(".auf");
+    const danke = box.querySelector(".danke");
+    const fehler = res.querySelector(".fehler");
+    const senden = res.querySelector("[type=submit]");
+    const gewaehlt = () => [...res.querySelectorAll(".wahl input:checked")].map((el) => el.parentElement.textContent.trim());
+    const zaehlen = () => {
+      const n = gewaehlt().length;
+      res.querySelector(".anzahl").textContent = n === 0 ? "Noch kein Pin ausgewählt" : n === 1 ? "1 Pin ausgewählt" : n + " Pins ausgewählt";
+    };
+    const oeffnen = () => {
+      res.hidden = false;
+      danke.hidden = true;
+      auf.hidden = true;
+      auf.querySelector("button").setAttribute("aria-expanded", "true");
+      res.scrollIntoView({ block: "start" });
+    };
+    const melden = (text, el) => {
+      fehler.textContent = text;
+      if (el) el.focus();
+    };
+    auf.addEventListener("click", oeffnen);
+    box.querySelector(".collage").addEventListener("click", (e) => {
+      const knopf = e.target.closest("button");
+      if (!knopf) return;
+      if (knopf.dataset.pin) document.getElementById("pin-" + knopf.dataset.pin).checked = true;
+      zaehlen();
+      oeffnen();
+    });
+    res.addEventListener("change", zaehlen);
+    res.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (senden.disabled) return;
+      const pins = gewaehlt();
+      const insta = document.getElementById("r-insta");
+      const mail = document.getElementById("r-mail");
+      const ok = document.getElementById("r-ok");
+      if (!pins.length) return melden("Bitte such dir oben mindestens einen Pin aus.", res.querySelector(".wahl input"));
+      if (!insta.value.trim()) return melden("Bitte noch deinen Instagram-Namen eintragen.", insta);
+      if (!mail.value.trim() || !mail.checkValidity()) return melden("Bitte eine gültige E-Mail-Adresse eintragen.", mail);
+      if (!ok.checked) return melden("Bitte noch zustimmen, sonst dürfen wir uns nicht bei dir melden.", ok);
+      melden("");
+      senden.disabled = true;
+      senden.textContent = "Wird gesendet …";
+      try {
+        // no-cors: Google verrät uns das Ergebnis nicht, nur Netzwerkfehler landen im catch
+        await fetch(res.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(res)) });
+        danke.querySelector(".gewaehlt").textContent = pins.join(", ");
+        res.reset();
+        zaehlen();
+        res.hidden = true;
+        auf.hidden = false;
+        auf.querySelector("button").setAttribute("aria-expanded", "false");
+        danke.hidden = false;
+        danke.focus();
+      } catch (err) {
+        melden("Das hat nicht geklappt. Bitte prüf deine Internetverbindung oder nimm das Formular bei Google.");
+      }
+      senden.disabled = false;
+      senden.textContent = "Unverbindlich reservieren";
+    });
+  }
 }
