@@ -136,4 +136,11 @@
       senden.textContent = "Unverbindlich reservieren";
     });
   }
+
+  // Auflagen-Tabelle: „Schon weg“ kommt aus den Pin-Karten, damit nur dort gepflegt werden muss
+  for (const zelle of document.querySelectorAll("[data-weg]")) {
+    const auflage = document.querySelector('.pinkarte[href$="/product/' + zelle.dataset.weg + '"] .pin-auflage');
+    const zahl = auflage && auflage.textContent.match(/^\d+/);
+    if (zahl) zelle.textContent = zahl[0];
+  }
 }
