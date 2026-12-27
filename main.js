@@ -8,9 +8,13 @@
   const WHATSAPP = "4916095336707";
 
   // 1) Alte Canva-Hashes umleiten
-  const alt = {"page-0":"index.html","page-1":"fuer-di.html","page-2":"fuer-vereine.html","page-3":"kontakt.html","page-4":"impressum.html","page-5":"versand.html","page-6":"widerruf.html","page-7":"fuer-vereine.html#anfrage"};
+  //    Angehängte Angaben wie ?utm_source=… bleiben dabei erhalten.
+  const alt = {"page-1":"fuer-di","page-2":"fuer-vereine","page-3":"kontakt","page-4":"impressum","page-5":"versand","page-6":"widerruf","page-7":"fuer-vereine#anfrage"};
   const h = location.hash.slice(1);
-  if (alt[h] && alt[h] !== "index.html") location.replace(alt[h]);
+  if (alt[h]) {
+    const [seite, anker] = alt[h].split("#");
+    location.replace(seite + location.search + (anker ? "#" + anker : ""));
+  }
 
   // 2a) Vereinsanfrage mit Bildern: geht an unser Google-Skript (Adresse in data-direkt),
   //     das Bilder in Drive ablegt, das Sheet füllt und uns eine Mail schickt.
@@ -158,7 +162,7 @@
   // 3) Reservierung (Für di): schickt die Auswahl beim Absenden an das Google-Formular,
   //    die Antworten landen im Reservierungssheet. Pins oder Fragen im Google-Formular
   //    geändert? Dann die entry-Nummern und Werte in fuer-di.html nachziehen.
-  const res = document.getElementById("reservierung");
+  const res = document.querySelector("form#reservierung");
   if (res) {
     const box = res.closest(".reserv");
     const auf = box.querySelector(".auf");
@@ -225,7 +229,7 @@
 
   // Auflagen-Tabelle: „Schon weg“ kommt aus den Pin-Karten, damit nur dort gepflegt werden muss
   for (const zelle of document.querySelectorAll("[data-weg]")) {
-    const auflage = document.querySelector('.pinkarte[href$="/product/' + zelle.dataset.weg + '"] .pin-auflage');
+    const auflage = document.querySelector('.pinkarte[data-produkt="' + zelle.dataset.weg + '"] .pin-auflage');
     const zahl = auflage && auflage.textContent.match(/^\d+/);
     if (zahl) zelle.textContent = zahl[0];
   }
