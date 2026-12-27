@@ -13,3 +13,4 @@ Handy-first-Nachbau der Canva-Website (Canva-Design DAHViSxoyCQ). Kein Build-Sch
 - Das Script am Ende von kontakt.html (`self.claude?.hot`) hält Formulareingaben nur in der Claude-Artifact-Vorschau fest; auf dem echten Hosting tut es nichts.
 - Artifact (Master-Vorschau): https://claude.ai/artifact/PyhHYbXS6nTW4GrxBsnj2j
 - Hochladen: `../gaibon-de-upload.zip` (gleicher Inhalt).
+- Die Startseite zeigt unter dem Kopf fünf Pins mit Preis (Abschnitt `schaufenster` in index.html). Ändert sich ein Preis oder ist ein Pin ausverkauft, dort und in fuer-di.html nachziehen.
