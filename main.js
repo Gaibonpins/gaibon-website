@@ -16,6 +16,15 @@
     location.replace(seite + location.search + (anker ? "#" + anker : ""));
   }
 
+  // Herkunft aus einer Anzeige: steht nur in der aufgerufenen Adresse (utm_source/utm_medium),
+  // wird nirgends gespeichert und beim Absenden als lesbare Zeile mitgeschickt.
+  const utm = new URLSearchParams(location.search);
+  const herkunft = { "google/cpc": "Google-Anzeige", "meta/paid": "Meta-Anzeige" }[utm.get("utm_source") + "/" + utm.get("utm_medium")] || "";
+  // Wer über Google kommt, bekommt beim WhatsApp-Knopf einen eigenen Kurzlink (eigene Zählung, eigener Text)
+  if (herkunft === "Google-Anzeige") {
+    for (const a of document.querySelectorAll('a[href="https://dere.gaibon.de/web-wa-vereine"]')) a.href = "https://dere.gaibon.de/web-wa-google";
+  }
+
   // 2a) Vereinsanfrage mit Bildern: geht an unser Google-Skript (Adresse in data-direkt),
   //     das Bilder in Drive ablegt, das Sheet füllt und uns eine Mail schickt.
   const MB = 1024 * 1024;
@@ -59,6 +68,7 @@
     try {
       const daten = { freigabe: true, website: document.getElementById("a-website").value, dateien: [] };
       for (const el of form.querySelectorAll("[data-label]")) daten[el.id.slice(2)] = el.value.trim();
+      if (herkunft) daten.anlass = (daten.anlass + "\n\nGefunden über: " + herkunft).trim();
       for (const d of dateien) daten.dateien.push({ name: d.name, inhalt: await alsBase64(d) });
       // Ohne Content-Type-Angabe bleibt es eine einfache Anfrage, die das Google-Skript annimmt
       const res = await fetch(form.dataset.direkt, { method: "POST", body: JSON.stringify(daten) });
@@ -110,6 +120,7 @@
         const v = el.value.trim();
         if (v) zeilen.push(el.dataset.label + ": " + v);
       }
+      if (herkunft) zeilen.push("Gefunden über: " + herkunft);
       return "Servus Gaibon,\n\n" + form.dataset.anfrage + "\n\n" + zeilen.join("\n") +
         (form.dataset.zusatz ? "\n\n" + form.dataset.zusatz : "") + "\n\nVielen Dank!";
     };
